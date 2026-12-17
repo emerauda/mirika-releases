@@ -33,15 +33,25 @@ jobs:
           node - <<'EOF'
           const assets = JSON.parse(process.env.ASSETS_JSON || "[]");
           const pre = process.env.PRERELEASE === "true";
-          const os = [];
+          const windows = [];
+          const cuda = [];
+          const mac = [];
+          const linux = [];
+          const docs = [];
           const extras = [];
           for (const a of assets) {
             const line = `[${a.name}](${a.browser_download_url})`;
-            if (a.name.endsWith(".exe")) os.push(`🪟 Windows — ${line}`);
-            else if (a.name.endsWith(".AppImage")) os.push(`🐧 Linux — ${line}`);
-            else if (a.name.endsWith(".dmg")) os.push(`🍎 macOS — ${line}`);
+            if (a.name.endsWith("-cuda.exe")) cuda.push(`🪟 Windows (CUDA 同梱版・NVIDIA GPU 向け) — ${line}`);
+            else if (a.name.endsWith(".exe")) windows.push(`🪟 Windows (通常版) — ${line}`);
+            else if (a.name.endsWith(".AppImage")) linux.push(`🐧 Linux (AppImage) — ${line}`);
+            else if (a.name.endsWith(".dmg")) {
+              const chip = /arm64/i.test(a.name) ? "Apple Silicon・" : /x64|x86_64|intel/i.test(a.name) ? "Intel・" : "";
+              mac.push(`🍎 macOS (${chip}未署名・未公証) — ${line}`);
+            } else if (a.name === "mirika-docs-ja.zip") docs.push(`📚 日本語の書類一式 (PDF) — ${line}`);
             else extras.push(line);
           }
+          // Windows 通常版を先に出す。署名・公証が済んだら Bot と一緒に macOS の注記を更新する。
+          const os = [...windows, ...cuda, ...mac, ...linux];
           const lines = [];
           if (pre) lines.push("⚗️ プレリリース(rc / beta)です。お試しの方向け。");
           // リリースノートを本文ごと載せる(空の告知が飛んだ実害への対策)。
@@ -49,8 +59,10 @@ jobs:
           const notes = (process.env.RELEASE_BODY || "").trim();
           if (notes) lines.push(notes.length > 1600 ? notes.slice(0, 1600) + "…" : notes, "");
           lines.push(...os);
+          if (mac.length) lines.push("macOS 版では Gatekeeper がアプリの起動をブロックすることがあります。");
           if (os.length === 0) lines.push(`⬇️ ダウンロード: ${process.env.URL}`);
-          if (extras.length) lines.push("", "同梱ツール: " + extras.join(" ・ "));
+          if (extras.length) lines.push("", "追加ツール　" + extras.join(" ・ "));
+          lines.push(...docs);
           lines.push("", `📝 すべての変更点: ${process.env.URL}`, "📖 使い方: https://mirika.dev/docs");
           const body = {
             embeds: [{

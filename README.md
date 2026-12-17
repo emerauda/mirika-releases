@@ -8,26 +8,25 @@ Mirika 本体のダウンロード(Windows / macOS / Linux)と、Chrome 拡張�
 
 ## ダウンロード
 
-[Releases](../../releases) の一番上が最新版です。
+ふだん使う方は[最新の正式版](https://github.com/emerauda/mirika-releases/releases/latest)を開き、**Assets** からお使いの OS に合うファイルを選んでください。
+[リリース一覧](https://github.com/emerauda/mirika-releases/releases)には、`-beta` や `-rc` が付いた先行版も並びます。新機能を試したい方向けです。
 
 | ファイル | 中身 |
 | --- | --- |
-| `Mirika-Setup-<版>.exe` | Windows インストーラ(通常版。NVIDIA の GPU を見つけると、初回起動時に CUDA を自動で後入れします) |
-| `Mirika-Setup-<版>-cuda.exe` | Windows インストーラ(CUDA 同梱版。NVIDIA の GPU をお使いならこちらがおすすめ) |
-| `Mirika-<版>-mac-arm64.dmg` | macOS(Apple Silicon)。**署名と公証がまだのため未署名**です。対応が済むまでは、腕に覚えのある方が自己責任でお使いください |
+| `Mirika-Setup-<版>.exe` | Windows 通常版。初回起動時に NVIDIA の GPU を検出すると CUDA を自動で追加します |
+| `Mirika-Setup-<版>-cuda.exe` | Windows CUDA 同梱版。NVIDIA の GPU をお使いの方におすすめです |
+| `Mirika-<版>-mac-arm64.dmg` | macOS (Apple Silicon)。**未署名・未公証**のため、Gatekeeper がアプリの起動をブロックすることがあります |
 | `Mirika-<版>-linux-x86_64.AppImage` | Linux |
 | `mirika-obs-overlays.zip` | 配信用の OBS オーバーレイ(HTML) |
-| `mirika-sdk.zip` | ゴーストの梱包・人格回帰テストの道具 |
+| `mirika-sdk.zip` | ゴースト作者向けのツール。旧版の梱包ツールには下記の制限があります |
 | `mirika-chrome-extension.zip` | ブラウザ連携の拡張機能 |
-| `mirika-docs-ja.zip` | 書類一式の PDF(要件定義書・基本設計書・詳細設計書・機能仕様書・運用手順書・テスト仕様書。0.6.9 の先行版から) |
+| `mirika-docs-ja.zip` | 日本語の PDF 6 点(要件定義書・基本設計書・詳細設計書・機能仕様書・運用手順書・テスト仕様書)。v0.6.9-beta.8 から添付 |
 
-`-beta` や `-rc` の付いた版は試用版です。ふだんお使いになるなら、付いていない版をお選びください。
+**SDK を使う方へ**　v0.6.8 と v0.6.9-beta.11 に添付された SDK では、`mirika-package.mjs` に必要なファイルが足りず、ZIP だけではゴーストの雛形作成・梱包・検証ができません。人格回帰テスト用の `mirika-test.mjs` は別に使えます。
 
 ## 「Source code (zip)」について
 
-リリースのページには、GitHub が**すべてのリリースに自動で付ける**「Source code (zip)」「Source code (tar.gz)」が並びます。
-**これはアプリのソースではなく、この README だけが入った数百バイトのファイル**です(GitHub の仕様で消せません)。
-アプリ本体のソースは非公開のリポジトリにあり、ここには置いていません。
+GitHub が自動で付ける「Source code (zip)」「Source code (tar.gz)」には、この配布用リポジトリのファイルが入っています。Mirika 本体をインストールするには、上の表からお使いの OS に合うファイルを選んでください。
 
 なお、上の表のうち **OBS オーバーレイ・SDK・Chrome 拡張は中身をそのまま読めます** —— 手を入れて使っていただくためのものです。
 
@@ -39,10 +38,17 @@ Mirika 本体のダウンロード(Windows / macOS / Linux)と、Chrome 拡張�
 
 **This is a download mirror. It does not contain the application's source code.**
 
-Installers for [Mirika](https://mirika.dev/) (Windows / macOS / Linux), plus the OBS overlays, SDK, Chrome extension, and (from the 0.6.9 previews on) the Japanese document set as PDF (`mirika-docs-ja.zip`).
+For everyday use, open the [latest stable release](https://github.com/emerauda/mirika-releases/releases/latest) and choose your installer under **Assets**. The [full release list](https://github.com/emerauda/mirika-releases/releases) also includes previews marked `-beta` or `-rc`.
 
-Windows has two installers: `Mirika-Setup-<version>.exe` (standard; it adds CUDA on first launch when it finds an NVIDIA GPU) and `Mirika-Setup-<version>-cuda.exe` (CUDA bundled; recommended for NVIDIA GPUs). The macOS `.dmg` is not signed or notarized yet. Versions with `-beta` or `-rc` are previews; pick one without a suffix for everyday use.
+- **Windows standard** (`Mirika-Setup-<version>.exe`) adds CUDA on first launch if it detects an NVIDIA GPU.
+- **Windows with CUDA** (`Mirika-Setup-<version>-cuda.exe`) is recommended for NVIDIA GPUs.
+- **macOS on Apple silicon** (`.dmg`) is unsigned and has yet to be notarized. Gatekeeper may block it from opening.
+- **Linux** uses the `.AppImage` file.
 
-Every GitHub release automatically gets "Source code (zip)" / "Source code (tar.gz)" links. **Those contain only this README** — a few hundred bytes — not the application. GitHub does not allow removing them. The application source lives in a private repository.
+The OBS overlays, SDK, and Chrome extension are available as ZIP files. Releases starting with v0.6.9-beta.8 also include six Japanese PDF documents in `mirika-docs-ja.zip`.
 
-The OBS overlays, SDK, and Chrome extension *are* readable and meant to be modified.
+**SDK limitation**
+
+The SDK archives attached to v0.6.8 and v0.6.9-beta.11 lack a dependency of `mirika-package.mjs`. You need additional files to create, package, or validate ghosts. You can run `mirika-test.mjs` separately for persona regression tests.
+
+GitHub's “Source code” archives contain the files in this download mirror. To install [Mirika](https://mirika.dev/), choose the installer for your OS under **Assets**.
