@@ -3,7 +3,7 @@
 **ここは配布用のミラーです。アプリのソースコードは置いていません。**
 
 Mirika 本体のダウンロード(Windows / macOS / Linux)と、Chrome 拡張・OBS オーバーレイ・SDK・書類一式を配っています。
-製品情報と使い方は [mirika.dev](https://mirika.dev/) をご覧ください。
+製品情報と使い方は [mirika.dev](https://mirika.dev/)、VRChat 用の公式 VPM リポジトリは [vpm.mirika.dev](https://vpm.mirika.dev/) をご覧ください。
 質問・不具合報告は [公式 Discord](https://discord.gg/fnmUau5qzB) へ、最新情報は [X @mirika_dev](https://x.com/mirika_dev) でどうぞ。
 
 ## ダウンロード
@@ -18,11 +18,11 @@ Mirika 本体のダウンロード(Windows / macOS / Linux)と、Chrome 拡張�
 | `Mirika-<版>-mac-arm64.dmg` | macOS (Apple Silicon)。**未署名・未公証**のため、Gatekeeper がアプリの起動をブロックすることがあります |
 | `Mirika-<版>-linux-x86_64.AppImage` | Linux |
 | `mirika-obs-overlays.zip` | 配信用の OBS オーバーレイ(HTML) |
-| `mirika-sdk.zip` | ゴースト作者向けのツール。旧版の梱包ツールには下記の制限があります |
+| `mirika-sdk.zip` | ゴースト作者向けのツール(v0.6.9-beta.13 以降は ZIP 単体で梱包ツール実行可) |
 | `mirika-chrome-extension.zip` | ブラウザ連携の拡張機能 |
 | `mirika-docs-ja.zip` | 日本語の PDF 6 点(要件定義書・基本設計書・詳細設計書・機能仕様書・運用手順書・テスト仕様書)。v0.6.9-beta.8 から添付 |
 
-**SDK を使う方へ**　v0.6.8 と v0.6.9-beta.11 に添付された SDK では、`mirika-package.mjs` に必要なファイルが足りず、ZIP だけではゴーストの雛形作成・梱包・検証ができません。人格回帰テスト用の `mirika-test.mjs` は別に使えます。
+**SDK を使う方へ**　v0.6.8 と v0.6.9-beta.11 に添付された SDK では、`mirika-package.mjs` に必要なファイルが足りず、ZIP だけではゴーストの雛形作成・梱包・検証ができません(v0.6.9-beta.13 以降の SDK で解消済みです)。人格回帰テスト用の `mirika-test.mjs` は別に使えます。
 
 ## 「Source code (zip)」について
 
@@ -39,6 +39,7 @@ GitHub が自動で付ける「Source code (zip)」「Source code (tar.gz)」に
 **This is a download mirror. It does not contain the application's source code.**
 
 For everyday use, open the [latest stable release](https://github.com/emerauda/mirika-releases/releases/latest) and choose your installer under **Assets**. The [full release list](https://github.com/emerauda/mirika-releases/releases) also includes previews marked `-beta` or `-rc`.
+For product info and docs, see [mirika.dev](https://mirika.dev/) (official VPM repository for VRChat: [vpm.mirika.dev](https://vpm.mirika.dev/)). Questions and updates: [official Discord](https://discord.gg/fnmUau5qzB) and [X @mirika_dev](https://x.com/mirika_dev).
 
 - **Windows standard** (`Mirika-Setup-<version>.exe`) adds CUDA on first launch if it detects an NVIDIA GPU.
 - **Windows with CUDA** (`Mirika-Setup-<version>-cuda.exe`) is recommended for NVIDIA GPUs.
@@ -49,6 +50,10 @@ The OBS overlays, SDK, and Chrome extension are available as ZIP files. Releases
 
 **SDK limitation**
 
-The SDK archives attached to v0.6.8 and v0.6.9-beta.11 lack a dependency of `mirika-package.mjs`. You need additional files to create, package, or validate ghosts. You can run `mirika-test.mjs` separately for persona regression tests.
+The SDK archives attached to v0.6.8 and v0.6.9-beta.11 lack a dependency of `mirika-package.mjs`, so you need additional files to create, package, or validate ghosts (fixed in v0.6.9-beta.13 and later, where the SDK ZIP runs standalone). You can still run `mirika-test.mjs` separately for persona regression tests.
 
 GitHub's “Source code” archives contain the files in this download mirror. To install [Mirika](https://mirika.dev/), choose the installer for your OS under **Assets**.
+
+## Reporting bugs
+
+Run `/log file` inside the app to open the runtime log folder and attach the day's log file on our [official Discord](https://discord.gg/fnmUau5qzB) (secrets such as API keys are redacted automatically).
