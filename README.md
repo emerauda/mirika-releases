@@ -41,12 +41,18 @@ GitHub が自動で付ける「Source code (zip)」「Source code (tar.gz)」に
 For everyday use, open the [latest stable release](https://github.com/emerauda/mirika-releases/releases/latest) and choose your installer under **Assets**. The [full release list](https://github.com/emerauda/mirika-releases/releases) also includes previews marked `-beta` or `-rc`.
 For product info and docs, see [mirika.dev](https://mirika.dev/) (official VPM repository for VRChat: [vpm.mirika.dev](https://vpm.mirika.dev/)). Questions and updates: [official Discord](https://discord.gg/fnmUau5qzB) and [X @mirika_dev](https://x.com/mirika_dev).
 
-- **Windows standard** (`Mirika-Setup-<version>.exe`) adds CUDA on first launch if it detects an NVIDIA GPU.
-- **Windows with CUDA** (`Mirika-Setup-<version>-cuda.exe`) is recommended for NVIDIA GPUs.
-- **macOS on Apple silicon** (`.dmg`) is unsigned and has yet to be notarized. Gatekeeper may block it from opening.
-- **Linux** uses the `.AppImage` file.
+| File | Contents |
+| --- | --- |
+| `Mirika-Setup-<version>.exe` | Windows standard (auto-adds CUDA on first launch if an NVIDIA GPU is detected) |
+| `Mirika-Setup-<version>-cuda.exe` | Windows with CUDA (recommended for NVIDIA GPUs) |
+| `Mirika-<version>-mac-arm64.dmg` | macOS (Apple silicon). **Unsigned and not notarized**; Gatekeeper may block launch |
+| `Mirika-<version>-linux-x86_64.AppImage` | Linux |
+| `mirika-obs-overlays.zip` | OBS overlays (HTML) for streaming |
+| `mirika-sdk.zip` | Ghost author SDK (standalone packaging tool from v0.6.9-beta.13+) |
+| `mirika-chrome-extension.zip` | Browser integration extension |
+| `mirika-docs-ja.zip` | Six Japanese PDFs (requirements, basic design, detailed design, functional spec, operations guide, test spec), attached since v0.6.9-beta.8 |
 
-The OBS overlays, SDK, and Chrome extension are available as ZIP files. Releases starting with v0.6.9-beta.8 also include six Japanese PDF documents in `mirika-docs-ja.zip`.
+> **VRChat integration**: Requires `v0.6.9-beta.9` or later and the official VPM repository at [vpm.mirika.dev](https://vpm.mirika.dev/).
 
 **SDK limitation**
 
