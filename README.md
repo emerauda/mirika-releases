@@ -24,6 +24,10 @@ Mirika 本体のダウンロード(Windows / macOS / Linux)と、Chrome 拡張�
 
 **SDK を使う方へ**　v0.6.8 と v0.6.9-beta.11 に添付された SDK では、`mirika-package.mjs` に必要なファイルが足りず、ZIP だけではゴーストの雛形作成・梱包・検証ができません(v0.6.9-beta.13 以降の SDK で解消済みです)。人格回帰テスト用の `mirika-test.mjs` は別に使えます。
 
+## リリース一覧データ (`releases.json`)
+
+リポジトリ直下の `releases.json` は、`sync-releases-feed.yml`（リリースの公開・編集・削除・非公開化、および手動実行）で自動更新される静的なメタデータ一覧です。[mirika.dev](https://mirika.dev/) の `/api/releases` が GitHub REST API のレート制限を受けた際のフォールバックとして使用します。
+
 ## 「Source code (zip)」について
 
 GitHub が自動で付ける「Source code (zip)」「Source code (tar.gz)」には、この配布用リポジトリのファイルが入っています。Mirika 本体をインストールするには、上の表からお使いの OS に合うファイルを選んでください。
@@ -53,6 +57,10 @@ For product info and docs, see [mirika.dev](https://mirika.dev/) (official VPM r
 | `mirika-docs-ja.zip` | Six Japanese PDFs (requirements, basic design, detailed design, functional spec, operations guide, test spec), attached since v0.6.9-beta.8 |
 
 > **VRChat integration**: Requires `v0.6.9-beta.9` or later and the official VPM repository at [vpm.mirika.dev](https://vpm.mirika.dev/).
+
+## Release feed (`releases.json`)
+
+`releases.json` at the repository root is a static release metadata feed automatically updated by `sync-releases-feed.yml` (on release `published`/`edited`/`deleted`/`unpublished` events and `workflow_dispatch`). It serves as the fallback source for `https://mirika.dev/api/releases` when GitHub REST API rate limiting occurs.
 
 **SDK limitation**
 
