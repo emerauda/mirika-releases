@@ -36,6 +36,45 @@
   },
   "list": [
     {
+      "tag_name": "v0.7.0-beta.5",
+      "prerelease": true,
+      "draft": false,
+      "assets": [
+        {
+          "name": "Mirika-0.7.0-beta.5-linux-x86_64.AppImage",
+          "browser_download_url": "https://github.com/emerauda/mirika-releases/releases/download/v0.7.0-beta.5/Mirika-0.7.0-beta.5-linux-x86_64.AppImage"
+        },
+        {
+          "name": "Mirika-0.7.0-beta.5-mac-arm64.dmg",
+          "browser_download_url": "https://github.com/emerauda/mirika-releases/releases/download/v0.7.0-beta.5/Mirika-0.7.0-beta.5-mac-arm64.dmg"
+        },
+        {
+          "name": "mirika-chrome-extension.zip",
+          "browser_download_url": "https://github.com/emerauda/mirika-releases/releases/download/v0.7.0-beta.5/mirika-chrome-extension.zip"
+        },
+        {
+          "name": "mirika-docs-ja.zip",
+          "browser_download_url": "https://github.com/emerauda/mirika-releases/releases/download/v0.7.0-beta.5/mirika-docs-ja.zip"
+        },
+        {
+          "name": "mirika-obs-overlays.zip",
+          "browser_download_url": "https://github.com/emerauda/mirika-releases/releases/download/v0.7.0-beta.5/mirika-obs-overlays.zip"
+        },
+        {
+          "name": "mirika-sdk.zip",
+          "browser_download_url": "https://github.com/emerauda/mirika-releases/releases/download/v0.7.0-beta.5/mirika-sdk.zip"
+        },
+        {
+          "name": "Mirika-Setup-0.7.0-beta.5-cuda.exe",
+          "browser_download_url": "https://github.com/emerauda/mirika-releases/releases/download/v0.7.0-beta.5/Mirika-Setup-0.7.0-beta.5-cuda.exe"
+        },
+        {
+          "name": "Mirika-Setup-0.7.0-beta.5.exe",
+          "browser_download_url": "https://github.com/emerauda/mirika-releases/releases/download/v0.7.0-beta.5/Mirika-Setup-0.7.0-beta.5.exe"
+        }
+      ]
+    },
+    {
       "tag_name": "v0.7.0-beta.4",
       "prerelease": true,
       "draft": false,
@@ -1119,41 +1158,6 @@
         {
           "name": "Mirika-Setup-0.6.8-beta.2.exe",
           "browser_download_url": "https://github.com/emerauda/mirika-releases/releases/download/v0.6.8-beta.2/Mirika-Setup-0.6.8-beta.2.exe"
-        }
-      ]
-    },
-    {
-      "tag_name": "v0.6.8-beta.1",
-      "prerelease": true,
-      "draft": false,
-      "assets": [
-        {
-          "name": "Mirika-0.6.8-beta.1-linux-x86_64.AppImage",
-          "browser_download_url": "https://github.com/emerauda/mirika-releases/releases/download/v0.6.8-beta.1/Mirika-0.6.8-beta.1-linux-x86_64.AppImage"
-        },
-        {
-          "name": "Mirika-0.6.8-beta.1-mac-arm64.dmg",
-          "browser_download_url": "https://github.com/emerauda/mirika-releases/releases/download/v0.6.8-beta.1/Mirika-0.6.8-beta.1-mac-arm64.dmg"
-        },
-        {
-          "name": "mirika-chrome-extension.zip",
-          "browser_download_url": "https://github.com/emerauda/mirika-releases/releases/download/v0.6.8-beta.1/mirika-chrome-extension.zip"
-        },
-        {
-          "name": "mirika-obs-overlays.zip",
-          "browser_download_url": "https://github.com/emerauda/mirika-releases/releases/download/v0.6.8-beta.1/mirika-obs-overlays.zip"
-        },
-        {
-          "name": "mirika-sdk.zip",
-          "browser_download_url": "https://github.com/emerauda/mirika-releases/releases/download/v0.6.8-beta.1/mirika-sdk.zip"
-        },
-        {
-          "name": "Mirika-Setup-0.6.8-beta.1-cuda.exe",
-          "browser_download_url": "https://github.com/emerauda/mirika-releases/releases/download/v0.6.8-beta.1/Mirika-Setup-0.6.8-beta.1-cuda.exe"
-        },
-        {
-          "name": "Mirika-Setup-0.6.8-beta.1.exe",
-          "browser_download_url": "https://github.com/emerauda/mirika-releases/releases/download/v0.6.8-beta.1/Mirika-Setup-0.6.8-beta.1.exe"
         }
       ]
     }
