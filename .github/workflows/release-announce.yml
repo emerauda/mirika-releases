@@ -40,6 +40,7 @@ jobs:
           const docs = [];
           const extras = [];
           for (const a of assets) {
+            if (a.name.endsWith(".blockmap") || /^latest.*\.yml$/i.test(a.name)) continue;
             const line = `[${a.name}](${a.browser_download_url})`;
             if (a.name.endsWith("-cuda.exe")) cuda.push(`🪟 Windows (CUDA 同梱版・NVIDIA GPU 向け) — ${line}`);
             else if (a.name.endsWith(".exe")) windows.push(`🪟 Windows (通常版) — ${line}`);
@@ -61,7 +62,7 @@ jobs:
           lines.push(...os);
           if (mac.length) lines.push("macOS 版では Gatekeeper がアプリの起動をブロックすることがあります。");
           if (os.length === 0) lines.push(`⬇️ ダウンロード: ${process.env.URL}`);
-          if (extras.length) lines.push("", "追加ツール　" + extras.join(" ・ "));
+          if (extras.length) lines.push("", "同梱ツール: " + extras.join(" ・ "));
           lines.push(...docs);
           lines.push("", `📝 すべての変更点: ${process.env.URL}`, "📖 使い方: https://mirika.dev/docs");
           const body = {

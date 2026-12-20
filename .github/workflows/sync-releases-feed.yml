@@ -1,0 +1,136 @@
+# リリース公開・編集・削除のたびに releases.json を更新し、
+# mirika.dev の /api/releases が GitHub API レート制限時にも最新一覧を返せるようにする。
+name: Sync releases.json feed
+
+on:
+  release:
+    types: [published, edited, deleted, unpublished]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-releases-feed
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - name: Generate releases.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          node - <<'EOF'
+          const fs = require("node:fs");
+          const repo = process.env.REPO;
+          const baseDownload = `https://github.com/${repo}/releases/download`;
+          const apiBase = `https://api.github.com/repos/${repo}/releases`;
+          const headers = {
+            Accept: "application/vnd.github+json",
+            "User-Agent": "mirika-releases-feed-sync",
+            ...(process.env.GH_TOKEN ? { Authorization: `Bearer ${process.env.GH_TOKEN}` } : {}),
+          };
+          const TAG = /^v(\d+)\.(\d+)\.(\d+)(?:-(alpha|beta|rc)\.(\d+))?$/;
+          const version = (tag) => {
+            const m = TAG.exec(tag);
+            if (!m) return null;
+            const parts = [
+              Number(m[1]),
+              Number(m[2]),
+              Number(m[3]),
+              ["alpha", "beta", "rc", undefined].indexOf(m[4]),
+              Number(m[5] ?? 0),
+            ];
+            return parts.every(Number.isSafeInteger) ? parts : null;
+          };
+          const compare = (a, b) => {
+            for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i] - b[i];
+            return 0;
+          };
+          const allowedNames = (tag) => {
+            const v = tag.slice(1);
+            return new Set([
+              `Mirika-Setup-${v}.exe`,
+              `Mirika-Setup-${v}-cuda.exe`,
+              `Mirika-${v}-linux-x86_64.AppImage`,
+              `Mirika-${v}-mac-arm64.dmg`,
+              "mirika-chrome-extension.zip",
+              "mirika-obs-overlays.zip",
+              "mirika-sdk.zip",
+              "mirika-docs-ja.zip",
+            ]);
+          };
+          const readRelease = (raw) => {
+            if (!raw || typeof raw !== "object" || raw.draft !== false || typeof raw.tag_name !== "string") return null;
+            const parts = version(raw.tag_name);
+            if (!parts || raw.prerelease !== (parts[3] !== 3)) return null;
+            const names = allowedNames(raw.tag_name);
+            const assets = [];
+            for (const item of Array.isArray(raw.assets) ? raw.assets : []) {
+              if (!item || typeof item.name !== "string" || !names.has(item.name)) continue;
+              if (item.name.endsWith(".blockmap") || /^latest.*\.yml$/i.test(item.name)) continue;
+              if (item.state !== undefined && item.state !== "uploaded") continue;
+              if (item.size !== undefined && !(typeof item.size === "number" && item.size > 0)) continue;
+              const url = `${baseDownload}/${raw.tag_name}/${item.name}`;
+              if (item.browser_download_url === url) assets.push({ name: item.name, browser_download_url: url });
+            }
+            assets.sort((a, b) => a.name.localeCompare(b.name));
+            return { tag_name: raw.tag_name, prerelease: raw.prerelease, draft: false, assets };
+          };
+          const hasDesktop = (r) => {
+            if (!r) return false;
+            const v = r.tag_name.slice(1);
+            const wanted = new Set([
+              `Mirika-Setup-${v}.exe`,
+              `Mirika-Setup-${v}-cuda.exe`,
+              `Mirika-${v}-linux-x86_64.AppImage`,
+            ]);
+            return r.assets.some((a) => wanted.has(a.name));
+          };
+          const fetchJson = async (url) => {
+            const res = await fetch(url, { headers, signal: AbortSignal.timeout(10000) });
+            if (res.status === 404 && url.endsWith("/latest")) return null;
+            if (!res.ok) throw new Error(`GitHub API ${url} returned ${res.status}`);
+            return res.json();
+          };
+          (async () => {
+            const rawList = await fetchJson(`${apiBase}?per_page=30`);
+            if (!Array.isArray(rawList)) throw new Error("Invalid release list");
+            const list = rawList.map(readRelease).filter(Boolean).sort((a, b) => compare(version(b.tag_name), version(a.tag_name)));
+            let latest = list.find((r) => !r.prerelease) ?? null;
+            if (!latest) {
+              const rawLatest = await fetchJson(`${apiBase}/latest`);
+              if (rawLatest !== null) {
+                const parsedLatest = readRelease(rawLatest);
+                if (!parsedLatest || parsedLatest.prerelease) {
+                  throw new Error("Invalid stable release");
+                }
+                latest = parsedLatest;
+              }
+            }
+            if (latest && !hasDesktop(latest)) throw new Error("Missing desktop assets on stable release");
+            if (!latest && !list.some((r) => r.prerelease && hasDesktop(r))) throw new Error("No published release");
+            fs.writeFileSync("releases.json", JSON.stringify({ latest, list }, null, 2) + "\n");
+            console.log(`Synced releases.json: latest=${latest?.tag_name ?? "none"}, list=${list.length}`);
+          })().catch((err) => {
+            console.error(err);
+            process.exit(1);
+          });
+          EOF
+      - name: Commit and push if changed
+        run: |
+          if git diff --quiet releases.json; then
+            echo "releases.json is up to date"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add releases.json
+          git commit -m "chore: sync releases.json feed"
+          git push origin main
